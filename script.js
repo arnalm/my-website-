@@ -1,15 +1,17 @@
 
-async function startGame() {
+async function testAPI() {
   try {
-    const response = await fetch("/api/start-game.js", {
+    const response = await fetch("/api/start-game", {
       method: "POST"
     });
 
     const data = await response.json();
 
-    console.log(data);
     alert(data.message);
+
   } catch (error) {
-    console.error("API Error:", error);
+    alert("API Error: " + error.message);
   }
 }
+
+testAPI();
